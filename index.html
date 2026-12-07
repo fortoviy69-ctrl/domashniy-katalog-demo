@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашние полуфабрикаты — Кропоткин</title>
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#2d2420;--muted:#7a6a5f;--accent:#c8501e;--accent2:#a53f14;--line:#eadfce}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#c8501e,#e08a3c);color:#fff;padding:40px 0 34px}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px)}
+header p{margin:0;font-size:18px;opacity:.95}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:14px}
+h2{margin:34px 0 14px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:18px}
+.price{color:var(--accent2);font-weight:700;font-size:18px}
+.price small{color:var(--muted);font-weight:400}
+.qty{display:flex;align-items:center;gap:10px;margin-top:auto}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:20px;cursor:pointer}
+.qty button:active{background:var(--accent);color:#fff}
+.qty output{min-width:70px;text-align:center;font-weight:600}
+.delivery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.delivery div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.delivery b{display:block;font-size:20px;color:var(--accent2)}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:60px}
+.sum{font-size:15px;margin-bottom:14px;white-space:pre-line;background:#fdf1e4;border-radius:10px;padding:12px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+#msg{margin-top:12px;font-size:14px;color:#2f7d32}
+#warn{margin-top:10px;font-size:14px;color:var(--accent2)}
+footer{background:#2d2420;color:#d9ccbf;padding:26px 0;font-size:14px}
+footer a{color:#fff}
+.demo{font-size:12px;opacity:.7;margin-top:10px}
+</style>
+</head>
+<body>
+<div style="background:#392b25;color:white;text-align:center;padding:10px;font-weight:600">Демонстрация для портфолио: заказы не принимаются</div>
+<header><div class="wrap">
+<h1>Домашние полуфабрикаты</h1>
+<p>Блины, хачапури и чебуреки — всё как для себя</p>
+<div class="badges"><span>Натуральные продукты</span><span>Всегда в наличии</span><span>Бесплатная доставка от суммы заказа</span></div>
+</div></header>
+
+<main class="wrap">
+<h2>Ассортимент</h2>
+<div class="grid" id="grid"></div>
+
+<h2>Доставка</h2>
+<div class="delivery">
+<div><b>ст. Казанская</b>бесплатно от 3 000 ₽</div>
+<div><b>г. Кропоткин</b>бесплатно от 3 500 ₽</div>
+<div><b>ст. Тбилисская</b>бесплатно от 4 000 ₽</div>
+</div>
+
+<h2>Ваш заказ</h2>
+<form id="form" onsubmit="return false">
+<div class="sum" id="sum">Корзина пуста. Выберите товары выше.</div>
+<div class="row">
+<div><label for="name">Ваше имя</label><input id="name" autocomplete="name" placeholder="Например, Анна"></div>
+<div><label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" placeholder="8 900 000-00-00"></div>
+</div>
+<div class="row">
+<div><label for="town">Населённый пункт</label>
+<select id="town"><option>г. Кропоткин</option><option>ст. Казанская</option><option>ст. Тбилисская</option></select></div>
+<div><label for="addr">Адрес доставки</label><input id="addr" autocomplete="street-address" placeholder="Улица, дом"></div>
+</div>
+<div id="warn"></div>
+<div class="btns">
+<a class="btn" id="tg" href="#" target="_blank" rel="noopener">Поделиться примером заказа в Telegram</a>
+<button class="btn alt" id="copy" type="button">Скопировать заказ</button>
+</div>
+<div id="msg"></div>
+</form>
+</main>
+
+<footer><div class="wrap">
+Контакт продавца: указан для примера<br>
+Всё как для себя. Натуральные продукты.
+<div class="demo">Демонстрационная страница для портфолио, не реальный магазин. Изображения блюд созданы нейросетью и носят иллюстративный характер.</div>
+</div></footer>
+
+<script>
+const ITEMS=[
+ {id:1,name:"Блины с грибами",price:400,unit:"кг",step:0.5,img:"img/blini-gribi.jpg"},
+ {id:2,name:"Блины с творогом",price:450,unit:"кг",step:0.5,img:"img/blini-tvorog.jpg"},
+ {id:3,name:"Блины (творог/малина)",price:450,unit:"кг",step:0.5,img:"img/blini-malina.jpg"},
+ {id:4,name:"Хачапури",price:45,unit:"шт",step:1,img:"img/hachapuri.jpg"},
+ {id:5,name:"Чебуреки",price:500,unit:"кг",step:0.5,img:"img/cheburek.jpg"}
+];
+const FREE={"г. Кропоткин":3500,"ст. Казанская":3000,"ст. Тбилисская":4000};
+const cart={};
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+const qtyText=(it,q)=>q+" "+it.unit;
+$("#grid").innerHTML=ITEMS.map(it=>`
+<div class="card"><img src="${it.img}" alt="${it.name}" loading="lazy">
+<div class="b"><h3>${it.name}</h3>
+<div class="price">${it.price} ₽ <small>/ ${it.unit}</small></div>
+<div class="qty"><button type="button" data-id="${it.id}" data-d="-1" aria-label="Меньше">−</button>
+<output id="q${it.id}">0 ${it.unit}</output>
+<button type="button" data-id="${it.id}" data-d="1" aria-label="Больше">+</button></div></div></div>`).join("");
+$("#grid").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const it=ITEMS.find(x=>x.id==b.dataset.id);
+ let q=(cart[it.id]||0)+it.step*b.dataset.d;
+ q=Math.max(0,Math.round(q*10)/10);
+ cart[it.id]=q;$("#q"+it.id).textContent=qtyText(it,q);update();
+});
+function total(){return ITEMS.reduce((s,it)=>s+(cart[it.id]||0)*it.price,0)}
+function orderText(){
+ const lines=ITEMS.filter(it=>cart[it.id]>0).map(it=>`• ${it.name} — ${qtyText(it,cart[it.id])} = ${fmt(cart[it.id]*it.price)}`);
+ const t=total(),town=$("#town").value,min=FREE[town];
+ return `Заказ с сайта\n${lines.join("\n")}\nИтого: ${fmt(t)}\nДоставка: ${t>=min?"бесплатно":"по договорённости"}\nИмя: ${$("#name").value||"—"}\nТелефон: ${$("#phone").value||"—"}\n${town}, ${$("#addr").value||"адрес не указан"}`;
+}
+function update(){
+ const t=total(),town=$("#town").value,min=FREE[town];
+ if(!t){$("#sum").textContent="Корзина пуста. Выберите товары выше.";$("#warn").textContent="";}
+ else{
+  $("#sum").textContent=orderText().split("\nИмя:")[0].replace("Заказ с сайта\n","");
+  $("#warn").textContent=t>=min?"Доставка в ваш населённый пункт бесплатна.":`До бесплатной доставки в ${town} не хватает ${fmt(min-t)}.`;
+ }
+ $("#tg").href="https://t.me/share/url?url=%20&text="+encodeURIComponent(orderText());
+ $("#tg").style.pointerEvents=t?"auto":"none";$("#tg").style.opacity=t?1:.5;$("#copy").disabled=!t;
+}
+["name","phone","addr"].forEach(i=>$("#"+i).addEventListener("input",update));
+$("#town").addEventListener("change",update);
+$("#copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(orderText());$("#msg").textContent="Заказ скопирован. Отправьте его в мессенджер продавцу.";}
+ catch(e){$("#msg").textContent="Не удалось скопировать. Выделите текст заказа вручную.";}
+});
+update();
+</script>
+</body>
+</html>
